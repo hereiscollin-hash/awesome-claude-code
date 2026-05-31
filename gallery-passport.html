@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery Passport — UI Concept Board</title>
+  <style>
+    :root {
+      --bg: #f7f1e7;
+      --surface: #fffaf2;
+      --surface-soft: #fbf6ee;
+      --ink: #181715;
+      --muted: #736b61;
+      --faint: #aaa095;
+      --line: rgba(40, 35, 30, 0.12);
+      --line-soft: rgba(40, 35, 30, 0.08);
+      --gold: #a7792b;
+      --gold-light: #c49a3c;
+      --radius-phone: 30px;
+      --radius-card: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #e6ddd0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* ── BOARD ── */
+    .board {
+      position: relative;
+      width: 1448px;
+      height: 1086px;
+      background: var(--bg);
+      overflow: hidden;
+      color: var(--ink);
+      flex-shrink: 0;
+      box-shadow: 0 32px 80px rgba(40,30,20,0.18);
+    }
+
+    /* subtle grain texture overlay */
+    .board::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noise)' opacity='0.028'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* ── BRAND PANEL ── */
+    .brand-panel {
+      position: absolute;
+      left: 34px;
+      top: 34px;
+      width: 168px;
+      text-align: center;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 14px;
+      border: 1.5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .brand-panel h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      line-height: 1.1;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 400;
+      margin-bottom: 18px;
+    }
+
+    .brand-line {
+      color: var(--gold);
+      font-size: 13.5px;
+      line-height: 1.5;
+      font-weight: 500;
+      font-style: italic;
+      margin-bottom: 0;
+    }
+
+    .rule {
+      height: 1px;
+      background: var(--line);
+      margin: 18px 0;
+    }
+
+    .brand-desc {
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: #52493f;
+      text-align: center;
+    }
+
+    /* Nav legend */
+    .nav-legend {
+      text-align: left;
+      margin-top: 4px;
+    }
+
+    .nav-legend-title {
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .nav-icon {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      background: rgba(255,252,246,0.6);
+    }
+
+    .nav-text strong {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .nav-text span {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* ── LEGEND ── */
+    .legend-section {
+      margin-top: 10px;
+    }
+
+    .legend-title {
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .legend-line {
+      width: 28px;
+      height: 1px;
+      border-top: 1.5px dashed rgba(40,35,30,0.35);
+    }
+
+    .legend-line.solid {
+      border-top: 1.5px solid rgba(40,35,30,0.6);
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    /* ── DESIGN PRINCIPLES CARD ── */
+    .principles-card {
+      position: absolute;
+      left: 22px;
+      top: 756px;
+      width: 188px;
+      height: 278px;
+    }
+
+    /* ── BOARD CARD BASE ── */
+    .board-card {
+      background: rgba(255, 252, 246, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 28px rgba(40,32,24,0.05);
+    }
+
+    .board-card h2 {
+      font-family: Georgia, serif;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .principle-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .principle-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      opacity: 0.75;
+      margin-top: 1px;
+    }
+
+    .principle-text strong {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .principle-text span {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* ── SCREEN LABEL ── */
+    .screen-label {
+      height: 30px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: Georgia, serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #2a2520;
+    }
+
+    .cluster-label {
+      height: 30px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: Georgia, serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #2a2520;
+    }
+
+    .label-number {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #11100e;
+      color: #fffaf2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ── PHONE BASE ── */
+    .phone {
+      width: 100%;
+      height: 610px;
+      background: rgba(255, 252, 246, 0.96);
+      border: 1px solid rgba(40, 35, 30, 0.13);
+      border-radius: var(--radius-phone);
+      box-shadow:
+        0 20px 44px rgba(40, 32, 24, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .phone-small {
+      width: 178px;
+      height: 610px;
+      border-radius: 26px;
+    }
+
+    .phone-short {
+      height: 330px;
+    }
+
+    /* ── PHONE INTERNALS ── */
+    .status-bar {
+      height: 36px;
+      padding: 12px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+    }
+
+    .phone-content {
+      padding: 14px 20px 76px;
+      overflow: hidden;
+      height: calc(100% - 36px);
+    }
+
+    .phone-content.compact {
+      padding: 12px 14px 72px;
+    }
+
+    /* ── TAB BAR ── */
+    .tab-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 68px;
+      border-top: 1px solid rgba(40, 35, 30, 0.08);
+      background: rgba(255, 252, 246, 0.92);
+      backdrop-filter: blur(14px);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      padding-bottom: 8px;
+    }
+
+    .tab {
+      text-align: center;
+      font-size: 10px;
+      color: #8a8175;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: default;
+    }
+
+    .tab-icon {
+      font-size: 16px;
+      line-height: 1;
+      opacity: 0.6;
+    }
+
+    .tab.active {
+      color: #171512;
+    }
+
+    .tab.active .tab-icon {
+      opacity: 1;
+    }
+
+    /* ── PHONE TYPOGRAPHY ── */
+    .phone-eyebrow {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .gold-text {
+      color: var(--gold);
+    }
+
+    .hero-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 42px;
+      line-height: 0.92;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      margin: 10px 0 16px;
+    }
+
+    .phone-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .phone-subtitle {
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    /* ── SCREEN POSITIONS ── */
+    .screen-home-capture {
+      position: absolute;
+      left: 238px;
+      top: 46px;
+      width: 248px;
+    }
+
+    .screen-home-timeline {
+      position: absolute;
+      left: 505px;
+      top: 46px;
+      width: 266px;
+    }
+
+    .passport-cluster {
+      position: absolute;
+      left: 797px;
+      top: 46px;
+      width: 610px;
+    }
+
+    .passport-phones {
+      display: flex;
+      gap: 14px;
+    }
+
+    .screen-map {
+      position: absolute;
+      left: 230px;
+      top: 714px;
+      width: 248px;
+    }
+
+    .screen-forum {
+      position: absolute;
+      left: 505px;
+      top: 714px;
+      width: 248px;
+    }
+
+    .interaction-card-pos {
+      position: absolute;
+      left: 786px;
+      top: 714px;
+      width: 258px;
+      height: 318px;
+    }
+
+    .user-flow-card-pos {
+      position: absolute;
+      left: 1066px;
+      top: 714px;
+      width: 360px;
+      height: 140px;
+    }
+
+    .visual-notes-card-pos {
+      position: absolute;
+      left: 1066px;
+      top: 872px;
+      width: 360px;
+      height: 162px;
+    }
+
+    /* ── DASHED CONNECTOR LINES ── */
+    .connector-v {
+      position: absolute;
+      width: 1px;
+      border-left: 1.5px dashed rgba(40,35,30,0.22);
+    }
+
+    .connector-h {
+      position: absolute;
+      height: 1px;
+      border-top: 1.5px dashed rgba(40,35,30,0.22);
+    }
+
+    /* ── HOME CAPTURE SCREEN ── */
+    .today-route-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    .route-map-zone {
+      height: 210px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(222,214,200,0.3) 0%, rgba(240,235,224,0.5) 100%);
+      border: 1px solid var(--line-soft);
+      position: relative;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .route-path {
+      position: absolute;
+      inset: 20px;
+    }
+
+    .capture-button-wrap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .capture-btn {
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      background: #181715;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+    }
+
+    .capture-btn-icon {
+      font-size: 28px;
+      line-height: 1;
+      filter: brightness(0) invert(1);
+    }
+
+    .capture-btn-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: rgba(255,250,242,0.82);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .capture-sub-label {
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .scroll-arrow {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .scroll-label {
+      font-size: 8px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+    }
+
+    .scroll-arrow-icon {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .last-stamped-section {
+      padding-top: 14px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .last-stamped-label {
+      font-size: 8.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .last-stamped-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .last-stamp-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d4c9b4, #e8e0d0);
+      border: 1px solid var(--line-soft);
+      flex-shrink: 0;
+    }
+
+    .last-stamp-info strong {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .last-stamp-info span {
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+
+    .stamp-num {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .this-month-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .this-month-stats {
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    .progress-ring-wrap {
+      width: 36px;
+      height: 36px;
+    }
+
+    .progress-ring {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid rgba(40,35,30,0.1);
+      border-top-color: var(--gold);
+      position: relative;
+    }
+
+    .progress-ring-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    /* ── MEMORY TIMELINE ── */
+    .memory-card {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid rgba(40, 35, 30, 0.09);
+      border-radius: 18px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .memory-card.featured {
+      background: rgba(167,121,43,0.06);
+      border-color: rgba(167,121,43,0.18);
+    }
+
+    .memory-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .memory-eyebrow {
+      font-size: 8.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .memory-card h3 {
+      font-family: Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .memory-tags {
+      font-size: 9px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .memory-note {
+      font-size: 9px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    .memory-photo {
+      width: 86px;
+      height: 86px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(200,190,175,0.35), rgba(245,238,226,0.9));
+      border: 1px solid var(--line-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .memory-photo-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      opacity: 0.22;
+    }
+
+    .stamp-badge {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .add-card {
+      height: 80px;
+      border-radius: 18px;
+      border: 1.5px dashed rgba(40,35,30,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--faint);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    /* ── PASSPORT SCREENS ── */
+    .passport-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .passport-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--surface);
+    }
+
+    .passport-title-block strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 14px;
+    }
+
+    .passport-title-block span {
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    .segmented-control {
+      height: 28px;
+      padding: 3px;
+      border-radius: 999px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(40, 35, 30, 0.07);
+      margin-bottom: 14px;
+    }
+
+    .seg-item {
+      border-radius: 999px;
+      font-size: 7.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6f675d;
+      font-weight: 500;
+    }
+
+    .seg-item.active {
+      background: #171512;
+      color: #fffaf2;
+      font-weight: 600;
+    }
+
+    /* Calendar view */
+    .calendar-grid {
+      margin-bottom: 12px;
+    }
+
+    .cal-month-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .cal-month-header .cal-nav {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      margin-bottom: 4px;
+    }
+
+    .cal-wd {
+      text-align: center;
+      font-size: 7.5px;
+      color: var(--faint);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 2px 0;
+    }
+
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 1px;
+    }
+
+    .cal-day {
+      text-align: center;
+      font-size: 9px;
+      padding: 4px 2px;
+      border-radius: 6px;
+      color: var(--muted);
+      position: relative;
+    }
+
+    .cal-day.has-stamp {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .cal-day.has-stamp::after {
+      content: '';
+      position: absolute;
+      bottom: 1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .cal-day.today {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .cal-day.empty { opacity: 0 }
+
+    .month-stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .month-stat {
+      text-align: center;
+      padding: 8px 4px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      border: 1px solid var(--line-soft);
+    }
+
+    .month-stat-val {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: Georgia, serif;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .month-stat-label {
+      font-size: 8px;
+      color: var(--muted);
+    }
+
+    .monthly-fav-label {
+      font-size: 8.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .fav-mini-card {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      padding: 8px 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+    }
+
+    .fav-thumb {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #d4c9b4, #e8e0d0);
+      flex-shrink: 0;
+    }
+
+    .fav-info strong {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .fav-info span {
+      font-size: 8.5px;
+      color: var(--muted);
+    }
+
+    /* Stamps view */
+    .stamps-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .stamps-count {
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .stamps-count span {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .stamp-card {
+      aspect-ratio: 1 / 1.05;
+      border-radius: 14px;
+      border: 1px solid rgba(40,35,30,0.1);
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(155deg, rgba(215,205,188,0.4), rgba(245,238,228,0.85));
+    }
+
+    .stamp-card-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .stamp-number {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .stamp-illus {
+      font-size: 28px;
+      line-height: 1;
+      opacity: 0.55;
+    }
+
+    .stamp-name {
+      font-family: Georgia, serif;
+      font-size: 9px;
+      text-align: center;
+      padding: 0 8px;
+      line-height: 1.3;
+      color: #3a3028;
+    }
+
+    .stamp-date {
+      font-size: 7.5px;
+      color: var(--muted);
+    }
+
+    /* Stats view */
+    .stats-overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      padding: 10px 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .stat-box-val {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+
+    .stat-box-label {
+      font-size: 8px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .collection-progress-label {
+      font-size: 8.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-wrap {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(40,35,30,0.1);
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--ink);
+    }
+
+    .category-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cat-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-icon {
+      font-size: 12px;
+      width: 18px;
+      text-align: center;
+    }
+
+    .cat-name {
+      flex: 1;
+      font-size: 10px;
+    }
+
+    .cat-bar-wrap {
+      width: 60px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(40,35,30,0.1);
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--ink);
+    }
+
+    .cat-count {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--muted);
+      width: 14px;
+      text-align: right;
+    }
+
+    /* ── MAP SCREEN ── */
+    .map-toggle {
+      display: flex;
+      border-radius: 999px;
+      background: rgba(40,35,30,0.07);
+      padding: 3px;
+      margin-bottom: 12px;
+    }
+
+    .map-toggle-btn {
+      flex: 1;
+      padding: 6px 0;
+      border-radius: 999px;
+      font-size: 11px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .map-toggle-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+      font-weight: 600;
+    }
+
+    .map-area {
+      height: 190px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #e8e3d8 0%, #ddd8cc 100%);
+      border: 1px solid var(--line-soft);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 0;
+    }
+
+    .map-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(40,35,30,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(40,35,30,0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .map-pin {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--surface);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .map-pin.gold {
+      background: var(--gold);
+    }
+
+    .map-route-line {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .map-location-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    /* ── FORUM SCREEN ── */
+    .community-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .feed-title {
+      font-family: Georgia, serif;
+      font-size: 14px;
+    }
+
+    .nearby-btn {
+      font-size: 9px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .feed-post {
+      padding: 10px 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      position: relative;
+    }
+
+    .post-author-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .post-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .post-meta strong {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .post-meta span {
+      font-size: 8.5px;
+      color: var(--muted);
+    }
+
+    .post-venue {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .post-body {
+      font-size: 10px;
+      line-height: 1.4;
+      color: #3e3830;
+    }
+
+    .post-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .post-action {
+      font-size: 9.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .post-thumb-wrap {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      bottom: 10px;
+      width: 52px;
+    }
+
+    .post-thumb {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #cfc5b0, #e2dace);
+      border: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      opacity: 0.6;
+    }
+
+    .post-count-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: white;
+      font-size: 8px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── INTERACTION OVERVIEW CARD ── */
+    .interaction-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .interaction-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--surface);
+      font-size: 9px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .interaction-text strong {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .interaction-text span {
+      font-size: 9.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* ── USER FLOW CARD ── */
+    .flow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .flow-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .flow-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(40,35,30,0.07);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .flow-step-label {
+      font-size: 9px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .flow-step-sub {
+      font-size: 8px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .flow-arrow {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: -14px;
+    }
+
+    /* ── VISUAL NOTES CARD ── */
+    .visual-notes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .visual-notes-list li {
+      font-size: 10.5px;
+      color: #4f473f;
+      line-height: 1.45;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .visual-notes-list li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 14px;
+      line-height: 1.1;
+    }
+
+    /* ── BOTTOM SWITCH LABEL ── */
+    .bottom-switch-label {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Connector line from passport cluster area */
+    .connector-dots {
+      position: absolute;
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .c-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(40,35,30,0.25);
+    }
+
+    .c-line {
+      flex: 1;
+      height: 1px;
+      border-top: 1px dashed rgba(40,35,30,0.2);
+    }
+
+    /* Segment switch visual note line */
+    .segment-arrow {
+      position: absolute;
+      top: 680px;
+      left: 793px;
+      right: 1033px;
+      height: 1px;
+    }
+
+    /* Bottom separator line */
+    .divider-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(40,35,30,0.1) 20%, rgba(40,35,30,0.1) 80%, transparent 100%);
+    }
+
+    /* Segment switch label */
+    .bottom-tab-switch-label {
+      position: absolute;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .btsl-line {
+      height: 1px;
+      border-top: 1px dashed rgba(40,35,30,0.22);
+    }
+
+    .btsl-text {
+      font-size: 8px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 0 8px;
+    }
+
+    /* Notification bell icon */
+    .notif-icon {
+      font-size: 14px;
+      opacity: 0.6;
+    }
+
+    /* Avatar colored backgrounds */
+    .avatar-lena { background: linear-gradient(135deg, #d4a574, #c4956a); }
+    .avatar-marcus { background: linear-gradient(135deg, #7a9ebf, #5a7ea0); }
+    .avatar-bella { background: linear-gradient(135deg, #b47fa6, #9a6090); }
+  </style>
+</head>
+<body>
+<div class="board">
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- BRAND PANEL -->
+  <!-- ═══════════════════════════════════════ -->
+  <aside class="brand-panel">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <path d="M7 10 L7 17 M12 7 L12 17 M17 10 L17 17"/>
+        <circle cx="7" cy="8" r="1.5" fill="currentColor" stroke="none"/>
+        <circle cx="17" cy="8" r="1.5" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+
+    <h1>Gallery<br>Passport</h1>
+
+    <p class="brand-line">Capture to Archive.<br>Every visit becomes<br>your cultural journey.</p>
+
+    <div class="rule"></div>
+
+    <p class="brand-desc">
+      A cultural diary where each visit begins as a photo and becomes part of your personal passport.
+    </p>
+
+    <div class="rule"></div>
+
+    <nav class="nav-legend">
+      <p class="nav-legend-title">Navigation</p>
+
+      <div class="nav-item">
+        <div class="nav-icon">🎫</div>
+        <div class="nav-text">
+          <strong>Passport</strong>
+          <span>Your archive, stamps, venues and stats.</span>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <div class="nav-icon">📷</div>
+        <div class="nav-text">
+          <strong>Home</strong>
+          <span>Capture moments and view your memory timeline.</span>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <div class="nav-icon">📍</div>
+        <div class="nav-text">
+          <strong>Map</strong>
+          <span>Explore places and connect with the community.</span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="rule"></div>
+
+    <div class="legend-section">
+      <p class="legend-title">Legend</p>
+      <div class="legend-item"><div class="legend-line"></div> Vertical Scroll</div>
+      <div class="legend-item"><div class="legend-line" style="border-top-style:dotted"></div> Horizontal Scroll</div>
+      <div class="legend-item"><div class="legend-line solid"></div> Segment Switch</div>
+      <div class="legend-item"><div class="legend-dot"></div> Active Tab</div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- DESIGN PRINCIPLES CARD -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="principles-card board-card">
+    <h2>Design Principles</h2>
+
+    <div class="principle-item">
+      <div class="principle-icon">📷</div>
+      <div class="principle-text">
+        <strong>Capture-first</strong>
+        <span>Every visit starts with a photo.</span>
+      </div>
+    </div>
+
+    <div class="principle-item">
+      <div class="principle-icon">🏅</div>
+      <div class="principle-text">
+        <strong>Collectible</strong>
+        <span>Memories become stamps and keepsakes.</span>
+      </div>
+    </div>
+
+    <div class="principle-item">
+      <div class="principle-icon">🗒</div>
+      <div class="principle-text">
+        <strong>Personal</strong>
+        <span>Your photos, notes and cultural path.</span>
+      </div>
+    </div>
+
+    <div class="principle-item">
+      <div class="principle-icon">🕰</div>
+      <div class="principle-text">
+        <strong>Timeless</strong>
+        <span>Paper-like, warm and archival.</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SCREEN 1 — HOME CAPTURE TOP -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="screen-home-capture">
+    <div class="screen-label">
+      <span class="label-number">1</span>
+      <span>Home — Capture Top</span>
+    </div>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons">
+          <span>●●●</span>
+          <span>▲</span>
+          <span>▓</span>
+        </div>
+      </div>
+      <div class="phone-content" style="padding-bottom:78px;">
+        <div class="phone-eyebrow">Friday · May 29, 2026</div>
+        <div class="hero-title">Good<br>Evening.</div>
+
+        <div class="today-route-label">Today's route</div>
+
+        <div class="route-map-zone">
+          <!-- Route path SVG -->
+          <svg class="route-path" viewBox="0 0 200 160" fill="none" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.35">
+            <path d="M30 130 C50 100 60 60 100 50 C140 40 160 80 180 60" stroke="#181715" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+            <circle cx="30" cy="130" r="4" fill="#181715"/>
+            <circle cx="100" cy="50" r="4" fill="#181715"/>
+            <circle cx="180" cy="60" r="4" fill="#181715"/>
+          </svg>
+          <div class="capture-button-wrap">
+            <div class="capture-btn">
+              <div class="capture-btn-icon">⊙</div>
+              <div class="capture-btn-label">Stamp a Visit<br>add to passport</div>
+            </div>
+          </div>
+          <div class="scroll-arrow">
+            <div class="scroll-label">Scroll</div>
+            <div class="scroll-arrow-icon">↓</div>
+          </div>
+        </div>
+
+        <!-- collect moments label below route -->
+        <div style="text-align:right;font-size:9px;color:var(--gold);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;">collect<br>moments</div>
+
+        <div class="last-stamped-section">
+          <div class="last-stamped-label">Last Stamped</div>
+          <div class="last-stamped-row">
+            <div class="last-stamp-thumb"></div>
+            <div class="last-stamp-info">
+              <strong>National Gallery SG</strong>
+              <span>May 27 · Exhibition</span>
+            </div>
+            <div class="stamp-num">042</div>
+          </div>
+          <div class="this-month-row">
+            <div class="this-month-stats">
+              <div style="font-size:8.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint);margin-bottom:3px;">This Month</div>
+              <div style="font-size:9.5px;color:var(--muted);">9 visits · 4 venues · 21 cities</div>
+            </div>
+            <div class="progress-ring-wrap">
+              <div class="progress-ring">
+                <div class="progress-ring-label" style="font-size:8px;">70%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="tab-bar">
+        <div class="tab">
+          <div class="tab-icon">🎫</div>
+          <span>Passport</span>
+        </div>
+        <div class="tab active">
+          <div class="tab-icon">📷</div>
+          <span>Home</span>
+        </div>
+        <div class="tab">
+          <div class="tab-icon">📍</div>
+          <span>Map</span>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SCREEN 2 — HOME MEMORY TIMELINE -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="screen-home-timeline">
+    <div class="screen-label">
+      <span class="label-number">2</span>
+      <span>Home — Memory Timeline</span>
+    </div>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons">
+          <span>●●●</span>
+          <span>▲</span>
+          <span>▓</span>
+        </div>
+      </div>
+      <div class="phone-content">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;">
+          <div>
+            <div class="phone-title" style="margin-bottom:2px;">Good Evening.</div>
+            <div class="phone-eyebrow gold-text" style="letter-spacing:0.12em;">Collect Moments</div>
+          </div>
+          <div style="font-size:20px;opacity:0.5;margin-top:2px;">📷</div>
+        </div>
+
+        <div style="font-family:Georgia,serif;font-size:18px;font-weight:400;margin-bottom:14px;">May</div>
+
+        <!-- Memory Card: May 30 (empty/add) -->
+        <div class="add-card">
+          <span style="font-size:18px;opacity:0.3;">＋</span>
+          <div>
+            <div style="font-size:9px;font-weight:600;color:var(--muted);">May 30</div>
+            <div style="font-size:9.5px;color:var(--faint);">Start your cultural day.</div>
+          </div>
+        </div>
+
+        <!-- Memory Card: May 27 -->
+        <article class="memory-card">
+          <div class="memory-copy">
+            <div class="memory-eyebrow">May 27</div>
+            <h3>Siapa Nama Kamu?</h3>
+            <div class="memory-tags">National Gallery Singapore</div>
+            <div class="memory-tags">3 photos · Exhibition · calm</div>
+          </div>
+          <div class="memory-photo">
+            <div class="memory-photo-inner">🖼</div>
+          </div>
+          <div class="stamp-badge">#042</div>
+        </article>
+
+        <!-- Memory Card: May 22 featured -->
+        <article class="memory-card featured">
+          <div class="memory-copy">
+            <div class="memory-eyebrow">May 22</div>
+            <h3>A Real Pain</h3>
+            <div class="memory-tags">The Projector</div>
+            <div class="memory-tags">2 photos · Film · thoughtful</div>
+          </div>
+          <div class="memory-photo">
+            <div class="memory-photo-inner">🎬</div>
+          </div>
+          <div class="stamp-badge">#046</div>
+        </article>
+
+        <!-- Memory Card: May 19 -->
+        <article class="memory-card">
+          <div class="memory-copy">
+            <div class="memory-eyebrow">May 19</div>
+            <h3>Neon Tears</h3>
+            <div class="memory-tags">Esplanade Theatre</div>
+            <div class="memory-tags">4 photos · Performance · moved</div>
+          </div>
+          <div class="memory-photo">
+            <div class="memory-photo-inner">🎭</div>
+          </div>
+          <div class="stamp-badge">#045</div>
+        </article>
+      </div>
+      <nav class="tab-bar">
+        <div class="tab">
+          <div class="tab-icon">🎫</div>
+          <span>Passport</span>
+        </div>
+        <div class="tab active">
+          <div class="tab-icon">📷</div>
+          <span>Home</span>
+        </div>
+        <div class="tab">
+          <div class="tab-icon">📍</div>
+          <span>Map</span>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SCREEN 3 — PASSPORT ARCHIVE (3 phones) -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="passport-cluster">
+    <div class="cluster-label">
+      <span class="label-number">3</span>
+      <span>Passport — Archive</span>
+    </div>
+
+    <!-- Horizontal scroll connector line -->
+    <div style="position:relative;height:6px;margin-bottom:6px;">
+      <div style="position:absolute;left:10%;right:10%;top:50%;border-top:1.5px dashed rgba(40,35,30,0.2);"></div>
+      <div style="position:absolute;left:10%;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:rgba(40,35,30,0.2);"></div>
+      <div style="position:absolute;right:10%;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:rgba(40,35,30,0.2);"></div>
+    </div>
+
+    <div class="passport-phones">
+
+      <!-- Phone 3a: Calendar -->
+      <div class="phone phone-small">
+        <div class="status-bar" style="padding:12px 14px 0;font-size:10px;">
+          <span>9:41</span>
+          <div class="status-icons" style="font-size:9px;"><span>●●</span><span>▓</span></div>
+        </div>
+        <div class="phone-content compact">
+          <div class="passport-header">
+            <div class="passport-title-block">
+              <strong>My Passport</strong>
+              <span>Your cultural archive</span>
+            </div>
+            <div class="passport-avatar">M</div>
+          </div>
+          <div class="segmented-control">
+            <div class="seg-item active">Cal</div>
+            <div class="seg-item">Stamps</div>
+            <div class="seg-item">Venues</div>
+            <div class="seg-item">Stats</div>
+          </div>
+
+          <div class="calendar-grid">
+            <div class="cal-month-header">
+              <span>◀</span>
+              <span style="font-size:10px;font-weight:600;">May 2026</span>
+              <span>▶</span>
+            </div>
+            <div class="cal-weekdays">
+              <div class="cal-wd">S</div><div class="cal-wd">M</div><div class="cal-wd">T</div>
+              <div class="cal-wd">W</div><div class="cal-wd">T</div><div class="cal-wd">F</div><div class="cal-wd">S</div>
+            </div>
+            <div class="cal-days">
+              <div class="cal-day empty">·</div><div class="cal-day empty">·</div><div class="cal-day empty">·</div>
+              <div class="cal-day empty">·</div><div class="cal-day empty">·</div><div class="cal-day">1</div><div class="cal-day">2</div>
+              <div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div>
+              <div class="cal-day has-stamp" style="font-size:14px;padding:2px;">🎭</div>
+              <div class="cal-day">7</div><div class="cal-day">8</div>
+              <div class="cal-day has-stamp" style="font-size:14px;padding:2px;">🖼</div>
+              <div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div>
+              <div class="cal-day">13</div><div class="cal-day">14</div><div class="cal-day">15</div>
+              <div class="cal-day has-stamp" style="font-size:14px;padding:2px;">🛡</div>
+              <div class="cal-day">17</div><div class="cal-day">18</div>
+              <div class="cal-day has-stamp">19</div>
+              <div class="cal-day">20</div><div class="cal-day">21</div>
+              <div class="cal-day has-stamp">22</div>
+              <div class="cal-day">23</div><div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div>
+              <div class="cal-day has-stamp">27</div>
+              <div class="cal-day has-stamp" style="font-size:14px;padding:2px;">📚</div>
+              <div class="cal-day">29</div>
+              <div class="cal-day today">30</div>
+              <div class="cal-day">31</div>
+            </div>
+          </div>
+
+          <div class="month-stats-row">
+            <div class="month-stat">
+              <span class="month-stat-val">9</span>
+              <span class="month-stat-label">visits</span>
+            </div>
+            <div class="month-stat">
+              <span class="month-stat-val">4</span>
+              <span class="month-stat-label">venues</span>
+            </div>
+            <div class="month-stat">
+              <span class="month-stat-val">21</span>
+              <span class="month-stat-label">cities</span>
+            </div>
+          </div>
+
+          <div class="monthly-fav-label">Monthly Favourite</div>
+          <div class="fav-mini-card">
+            <div class="fav-thumb"></div>
+            <div class="fav-info">
+              <strong>Siapa Nama Kamu?</strong>
+              <span>National Gallery SG · May 27</span>
+            </div>
+          </div>
+        </div>
+        <nav class="tab-bar">
+          <div class="tab active">
+            <div class="tab-icon" style="font-size:14px;">🎫</div>
+            <span>Passport</span>
+          </div>
+          <div class="tab">
+            <div class="tab-icon" style="font-size:14px;">📷</div>
+            <span>Home</span>
+          </div>
+          <div class="tab">
+            <div class="tab-icon" style="font-size:14px;">📍</div>
+            <span>Map</span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Phone 3b: Stamps -->
+      <div class="phone phone-small">
+        <div class="status-bar" style="padding:12px 14px 0;font-size:10px;">
+          <span>9:41</span>
+          <div class="status-icons" style="font-size:9px;"><span>●●</span><span>▓</span></div>
+        </div>
+        <div class="phone-content compact">
+          <div class="passport-header">
+            <div class="passport-title-block">
+              <strong>My Passport</strong>
+              <span>Your cultural archive</span>
+            </div>
+            <div class="passport-avatar">M</div>
+          </div>
+          <div class="segmented-control">
+            <div class="seg-item">Cal</div>
+            <div class="seg-item active">Stamps</div>
+            <div class="seg-item">Venues</div>
+            <div class="seg-item">Stats</div>
+          </div>
+
+          <div class="stamps-header-row">
+            <div class="stamps-count">All Stamps <span>48 / 120</span></div>
+          </div>
+
+          <div class="stamps-grid">
+            <div class="stamp-card">
+              <div class="stamp-card-inner">
+                <div class="stamp-number">042</div>
+                <div class="stamp-illus">🖼</div>
+                <div class="stamp-name">Siapa Nama Kamu?</div>
+                <div class="stamp-date">May 27, 2026</div>
+              </div>
+            </div>
+            <div class="stamp-card">
+              <div class="stamp-card-inner">
+                <div class="stamp-number">046</div>
+                <div class="stamp-illus">🎬</div>
+                <div class="stamp-name">A Real Pain</div>
+                <div class="stamp-date">May 22, 2026</div>
+              </div>
+            </div>
+            <div class="stamp-card">
+              <div class="stamp-card-inner">
+                <div class="stamp-number">045</div>
+                <div class="stamp-illus">🛡</div>
+                <div class="stamp-name">Neon Tears of the World</div>
+                <div class="stamp-date">May 19, 2026</div>
+              </div>
+            </div>
+            <div class="stamp-card">
+              <div class="stamp-card-inner">
+                <div class="stamp-number">044</div>
+                <div class="stamp-illus">🏛</div>
+                <div class="stamp-name">Treasures of the World</div>
+                <div class="stamp-date">May 10, 2026</div>
+              </div>
+            </div>
+            <div class="stamp-card">
+              <div class="stamp-card-inner">
+                <div class="stamp-number">043</div>
+                <div class="stamp-illus">🎵</div>
+                <div class="stamp-name">Rachmaninoff Night</div>
+                <div class="stamp-date">May 6, 2026</div>
+              </div>
+            </div>
+            <div class="stamp-card">
+              <div class="stamp-card-inner">
+                <div class="stamp-number">041</div>
+                <div class="stamp-illus">🌍</div>
+                <div class="stamp-name">Future World</div>
+                <div class="stamp-date">Apr 28, 2026</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <nav class="tab-bar">
+          <div class="tab active">
+            <div class="tab-icon" style="font-size:14px;">🎫</div>
+            <span>Passport</span>
+          </div>
+          <div class="tab">
+            <div class="tab-icon" style="font-size:14px;">📷</div>
+            <span>Home</span>
+          </div>
+          <div class="tab">
+            <div class="tab-icon" style="font-size:14px;">📍</div>
+            <span>Map</span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Phone 3c: Stats -->
+      <div class="phone phone-small">
+        <div class="status-bar" style="padding:12px 14px 0;font-size:10px;">
+          <span>9:41</span>
+          <div class="status-icons" style="font-size:9px;"><span>●●</span><span>▓</span></div>
+        </div>
+        <div class="phone-content compact">
+          <div class="passport-header">
+            <div class="passport-title-block">
+              <strong>My Passport</strong>
+              <span>Your cultural archive</span>
+            </div>
+            <div class="passport-avatar">M</div>
+          </div>
+          <div class="segmented-control">
+            <div class="seg-item">Cal</div>
+            <div class="seg-item">Stamps</div>
+            <div class="seg-item">Venues</div>
+            <div class="seg-item active">Stats</div>
+          </div>
+
+          <div style="font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:8px;">Collection Overview</div>
+
+          <div class="stats-overview">
+            <div class="stat-box">
+              <span class="stat-box-val">48</span>
+              <span class="stat-box-label">Stamps<br>Collected</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box-val">32</span>
+              <span class="stat-box-label">Venues<br>Visited</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box-val">21</span>
+              <span class="stat-box-label">Cities<br>Explored</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box-val">6</span>
+              <span class="stat-box-label">Countries</span>
+            </div>
+          </div>
+
+          <div class="collection-progress-label">Collection Progress</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-size:10px;font-weight:600;">48 / 120 Stamps Collected</span>
+            <span style="font-size:9px;color:var(--muted);">40%</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" style="width:40%"></div>
+          </div>
+
+          <div style="font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:10px;">By Category</div>
+          <div class="category-list">
+            <div class="cat-row">
+              <div class="cat-icon">🖼</div>
+              <div class="cat-name" style="font-size:10px;">Exhibitions</div>
+              <div class="cat-bar-wrap"><div class="cat-bar-fill" style="width:88%"></div></div>
+              <div class="cat-count">26</div>
+            </div>
+            <div class="cat-row">
+              <div class="cat-icon">🎭</div>
+              <div class="cat-name" style="font-size:10px;">Performances</div>
+              <div class="cat-bar-wrap"><div class="cat-bar-fill" style="width:46%"></div></div>
+              <div class="cat-count">12</div>
+            </div>
+            <div class="cat-row">
+              <div class="cat-icon">🎬</div>
+              <div class="cat-name" style="font-size:10px;">Film</div>
+              <div class="cat-bar-wrap"><div class="cat-bar-fill" style="width:23%"></div></div>
+              <div class="cat-count">6</div>
+            </div>
+            <div class="cat-row">
+              <div class="cat-icon">✦</div>
+              <div class="cat-name" style="font-size:10px;">Other</div>
+              <div class="cat-bar-wrap"><div class="cat-bar-fill" style="width:15%"></div></div>
+              <div class="cat-count">4</div>
+            </div>
+          </div>
+        </div>
+        <nav class="tab-bar">
+          <div class="tab active">
+            <div class="tab-icon" style="font-size:14px;">🎫</div>
+            <span>Passport</span>
+          </div>
+          <div class="tab">
+            <div class="tab-icon" style="font-size:14px;">📷</div>
+            <span>Home</span>
+          </div>
+          <div class="tab">
+            <div class="tab-icon" style="font-size:14px;">📍</div>
+            <span>Map</span>
+          </div>
+        </nav>
+      </div>
+
+    </div><!-- /passport-phones -->
+  </section><!-- /passport-cluster -->
+
+
+  <!-- Bottom row divider line + label -->
+  <div class="divider-line" style="top:700px;"></div>
+  <div style="position:absolute;left:50%;transform:translateX(-50%);top:693px;background:var(--bg);padding:0 12px;">
+    <span style="font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:var(--faint);font-weight:600;">Bottom Tab Switch</span>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SCREEN 4 — MAP EXPLORE -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="screen-map">
+    <div class="screen-label">
+      <span class="label-number">4</span>
+      <span>Map — Explore</span>
+    </div>
+    <div class="phone phone-short">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons"><span>●●●</span><span>▓</span></div>
+      </div>
+      <div class="phone-content" style="padding-bottom:76px;padding-top:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <div class="phone-title" style="margin-bottom:0;font-size:16px;">Explore &amp; Connect</div>
+          <span class="notif-icon">🔔</span>
+        </div>
+        <div class="map-toggle">
+          <div class="map-toggle-btn active">Map</div>
+          <div class="map-toggle-btn">Forum</div>
+        </div>
+        <div class="map-area">
+          <div class="map-grid-lines"></div>
+          <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 240 190" fill="none">
+            <!-- Roads -->
+            <path d="M0 95 Q60 80 120 95 Q180 110 240 95" stroke="rgba(255,252,246,0.8)" stroke-width="3" fill="none"/>
+            <path d="M0 140 L240 140" stroke="rgba(255,252,246,0.6)" stroke-width="2" fill="none"/>
+            <path d="M120 0 L120 190" stroke="rgba(255,252,246,0.6)" stroke-width="2" fill="none"/>
+            <path d="M60 0 L60 190" stroke="rgba(255,252,246,0.4)" stroke-width="1.5" fill="none"/>
+            <path d="M180 0 L180 190" stroke="rgba(255,252,246,0.4)" stroke-width="1.5" fill="none"/>
+          </svg>
+          <!-- Pins -->
+          <div class="map-pin gold" style="left:44%;top:38%;"></div>
+          <div class="map-pin" style="left:28%;top:52%;"></div>
+          <div class="map-pin" style="left:62%;top:28%;"></div>
+          <div class="map-pin" style="left:72%;top:62%;"></div>
+          <div class="map-pin gold" style="left:55%;top:70%;"></div>
+          <div class="map-location-btn">◎</div>
+        </div>
+      </div>
+      <nav class="tab-bar">
+        <div class="tab">
+          <div class="tab-icon">🎫</div>
+          <span>Passport</span>
+        </div>
+        <div class="tab">
+          <div class="tab-icon">📷</div>
+          <span>Home</span>
+        </div>
+        <div class="tab active">
+          <div class="tab-icon">📍</div>
+          <span>Map</span>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SCREEN 5 — FORUM COMMUNITY -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="screen-forum">
+    <div class="screen-label">
+      <span class="label-number">5</span>
+      <span>Forum — Community</span>
+    </div>
+    <div class="phone phone-short">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons"><span>●●●</span><span>▓</span></div>
+      </div>
+      <div class="phone-content" style="padding-bottom:76px;padding-top:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <div class="phone-title" style="margin-bottom:0;font-size:16px;">Explore &amp; Connect</div>
+          <span class="notif-icon">🔔</span>
+        </div>
+        <div class="map-toggle">
+          <div class="map-toggle-btn">Map</div>
+          <div class="map-toggle-btn active">Forum</div>
+        </div>
+
+        <div class="feed-header">
+          <div class="feed-title">Community Feed</div>
+          <div class="nearby-btn">Nearby ▾</div>
+        </div>
+
+        <div class="community-feed">
+          <div class="feed-post" style="padding-right:72px;">
+            <div class="post-author-row">
+              <div class="post-avatar" style="background:linear-gradient(135deg,#d4a574,#c4956a);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white;">I</div>
+              <div class="post-meta">
+                <strong>lena</strong>
+                <span>2h ago · National Gallery SG</span>
+              </div>
+            </div>
+            <div class="post-body">A powerful exhibition on identity and memory.</div>
+            <div class="post-actions">
+              <div class="post-action">♡ 12</div>
+              <div class="post-action">💬 3</div>
+              <div class="post-action">🔖</div>
+            </div>
+            <div class="post-thumb-wrap">
+              <div class="post-thumb">🖼</div>
+              <div class="post-count-badge">+2</div>
+            </div>
+          </div>
+
+          <div class="feed-post" style="padding-right:72px;">
+            <div class="post-author-row">
+              <div class="post-avatar" style="background:linear-gradient(135deg,#7a9ebf,#5a7ea0);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white;">M</div>
+              <div class="post-meta">
+                <strong>marcus</strong>
+                <span>4h ago · The Projector</span>
+              </div>
+            </div>
+            <div class="post-body">A must-watch independent film. Quiet, sharp, unforgettable.</div>
+            <div class="post-actions">
+              <div class="post-action">♡ 9</div>
+              <div class="post-action">💬 2</div>
+              <div class="post-action">🔖</div>
+            </div>
+            <div class="post-thumb-wrap">
+              <div class="post-thumb">🎬</div>
+              <div class="post-count-badge">+1</div>
+            </div>
+          </div>
+
+          <div class="feed-post" style="padding-right:72px;">
+            <div class="post-author-row">
+              <div class="post-avatar" style="background:linear-gradient(135deg,#b47fa6,#9a6090);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white;">B</div>
+              <div class="post-meta">
+                <strong>bella</strong>
+                <span>5h ago · Singapore</span>
+              </div>
+            </div>
+            <div class="post-body">Fascinating look at global heritage and trade routes.</div>
+            <div class="post-actions">
+              <div class="post-action">♡ 10</div>
+              <div class="post-action">💬 1</div>
+              <div class="post-action">🔖</div>
+            </div>
+            <div class="post-thumb-wrap">
+              <div class="post-thumb">🌍</div>
+              <div class="post-count-badge">+3</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="tab-bar">
+        <div class="tab">
+          <div class="tab-icon">🎫</div>
+          <span>Passport</span>
+        </div>
+        <div class="tab">
+          <div class="tab-icon">📷</div>
+          <span>Home</span>
+        </div>
+        <div class="tab active">
+          <div class="tab-icon">📍</div>
+          <span>Map</span>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- INTERACTION OVERVIEW CARD -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="interaction-card-pos board-card">
+    <h2>Interaction Overview</h2>
+
+    <div class="interaction-item">
+      <div class="interaction-num">1</div>
+      <div class="interaction-text">
+        <strong>Home</strong>
+        <span>Top section for daily route and quick Stamp. Scroll down to view your memory timeline.</span>
+      </div>
+    </div>
+
+    <div class="interaction-item">
+      <div class="interaction-num">2</div>
+      <div class="interaction-text">
+        <strong>Memory Timeline</strong>
+        <span>Chronological list of your captured visits. Each card shows photos, place, and feelings.</span>
+      </div>
+    </div>
+
+    <div class="interaction-item">
+      <div class="interaction-num">3</div>
+      <div class="interaction-text">
+        <strong>Passport Archive</strong>
+        <span>Your organised collection: Calendar, Stamps, Venues, and Stats. Everything is saved automatically.</span>
+      </div>
+    </div>
+
+    <div class="interaction-item">
+      <div class="interaction-num">4</div>
+      <div class="interaction-text">
+        <strong>Map</strong>
+        <span>Discover places, plan routes, and explore nearby cultural spots.</span>
+      </div>
+    </div>
+
+    <div class="interaction-item" style="margin-bottom:0;">
+      <div class="interaction-num">5</div>
+      <div class="interaction-text">
+        <strong>Forum</strong>
+        <span>Connect with the community, share experiences, and get inspired.</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- USER FLOW CARD -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="user-flow-card-pos board-card">
+    <h2>User Flow</h2>
+    <div class="flow-row">
+      <div class="flow-step">
+        <div class="flow-icon">📷</div>
+        <div class="flow-step-label">Capture</div>
+        <div class="flow-step-sub">Take a photo<br>of your visit</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon">🎫</div>
+        <div class="flow-step-label">Save Memory</div>
+        <div class="flow-step-sub">Add details and<br>save to timeline</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon">🏅</div>
+        <div class="flow-step-label">Earn Stamp</div>
+        <div class="flow-step-sub">Memory becomes<br>a collectible</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon">📚</div>
+        <div class="flow-step-label">Archive</div>
+        <div class="flow-step-sub">Stored in your<br>passport</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- VISUAL NOTES CARD -->
+  <!-- ═══════════════════════════════════════ -->
+  <section class="visual-notes-card-pos board-card">
+    <h2>Visual Notes</h2>
+    <ul class="visual-notes-list">
+      <li>Warm paper tones, gentle textures, and hand-drawn details.</li>
+      <li>Sticker-style photos reflect real user captures.</li>
+      <li>Stamps are collectible watercolour illustrations.</li>
+      <li>A balance of editorial typography and playful doodles.</li>
+      <li>Designed for reflection, inspiration, and cultural discovery.</li>
+    </ul>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- FOOTER CREDIT -->
+  <!-- ═══════════════════════════════════════ -->
+  <div style="position:absolute;bottom:18px;right:28px;display:flex;align-items:center;gap:20px;font-size:10px;color:var(--faint);letter-spacing:0.08em;">
+    <span style="font-family:Georgia,serif;font-size:13px;font-weight:400;">Gallery Passport</span>
+    <span>v2.0</span>
+    <span>May 29, 2026</span>
+  </div>
+
+</div><!-- /board -->
+</body>
+</html>

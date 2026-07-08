@@ -1,0 +1,85 @@
+name: Daily Review
+
+# Colin's Daily Review Agent.
+#
+# Runs the `daily-review` Claude Code subagent
+# (see .claude/agents/daily-review.md) once a day. It triages open
+# resource submissions, checks repo health, and posts (or updates) a single
+# "Daily Review — <date>" issue with a short, skimmable brief.
+#
+# Requirements:
+#   - Repository secret CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`)
+#     OR ANTHROPIC_API_KEY. If neither is set, the "Run daily review" step is
+#     skipped so the workflow does not fail red on forks.
+
+on:
+  schedule:
+    # Run daily at 8:00 AM UTC
+    - cron: '0 8 * * *'
+  workflow_dispatch: # Allow manual triggering
+
+# Only run the automated schedule on the canonical repo, but still allow
+# manual dispatch anywhere so forks can try it once secrets are configured.
+concurrency:
+  group: daily-review
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+jobs:
+  daily-review:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'hereiscollin-hash/awesome-claude-code'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Determine auth availability
+        id: auth
+        env:
+          OAUTH: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$OAUTH" ] || [ -n "$API_KEY" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::No CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY secret configured; skipping the daily review run."
+          fi
+
+      - name: Run daily review
+        if: steps.auth.outputs.available == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: >-
+            --allowedTools "Read,Grep,Glob,Bash(make validate-single),Bash(make test),Bash(gh issue list),Bash(gh pr list),Bash(gh issue view),Bash(gh pr view),Bash(gh issue create),Bash(gh issue comment),Bash(gh run list),Bash(date)"
+          prompt: |
+            You are Colin's Daily Review Agent for this repository. Follow the
+            instructions in `.claude/agents/daily-review.md` exactly: perform the
+            read-only daily triage it describes and produce the report in the
+            format specified there.
+
+            Then publish the report as a GitHub issue using the `gh` CLI:
+              - Title: `🗞️ Daily Review — <today's date, YYYY-MM-DD>`
+                (use `date -u +%F` for the date).
+              - Labels: `daily-review`, `automated`.
+              - If an OPEN issue with today's date in its title already exists,
+                update it with `gh issue comment` instead of creating a duplicate.
+
+            Keep the report tight. Do not approve, reject, close, or merge
+            anything — you only surface and recommend.

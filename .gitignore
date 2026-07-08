@@ -29,3 +29,6 @@ coverage.xml
 !.claude/commands/
 .claude/commands/*
 !.claude/commands/evaluate-repository.md
+!.claude/agents/
+.claude/agents/*
+!.claude/agents/daily-review.md
